@@ -6,14 +6,13 @@
         "build": "vite build"
     },
     "devDependencies": {
-        "axios": "^1.6.1",
-        "laravel-vite-plugin": "^0.8.0",
-        "vite": "^4.0.0"
+        "axios": "^1.22.0",
+        "laravel-vite-plugin": "^3.2.1",
+        "vite": "^8.4.5"
     },
     "dependencies": {
-        "@ckeditor/ckeditor5-build-classic": "^40.1.0",
-        "@ckeditor/ckeditor5-image": "^40.1.0",
-        "@ckeditor/ckeditor5-language": "^40.1.0",
-        "quill": "^1.3.6"
-    }
+        "dompurify": "^3.5.2",
+        "quill": "2.0.2"
+    },
+    "name": "laravel-admin-dashboard-starter"
 }

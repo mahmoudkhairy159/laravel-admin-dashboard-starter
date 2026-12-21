@@ -6,19 +6,9 @@
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/flatpickr/flatpickr.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/select2/select2.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/bs-stepper/bs-stepper.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/quill/editor.css') }}" />
-@endsection
-
-@section('vendor-style')
-    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/flatpickr/flatpickr.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/select2/select2.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/bs-stepper/bs-stepper.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/libs/quill/editor.css') }}" />
 @endsection
 
 @section('vendor-script')
-    <script src="{{ asset('assets/admin/vendor/libs/quill/katex.js') }}"></script>
-    <script src="{{ asset('assets/admin/vendor/libs/quill/quill.js') }}"></script>
     <script src="{{ asset('assets/admin/vendor/libs/cleavejs/cleave.js') }}"></script>
     <script src="{{ asset('assets/admin/vendor/libs/cleavejs/cleave-phone.js') }}"></script>
     <script src="{{ asset('assets/admin/vendor/libs/moment/moment.js') }}"></script>
@@ -29,7 +19,7 @@
 
 @section('page-script')
     <script src="{{ asset('assets/admin/js/form-layouts.js') }}"></script>
-        <script src="{{ asset('assets/admin/js/forms-editors.js') }}"></script>
+    @vite('resources/js/app.js')
 @endsection
 
 
@@ -127,7 +117,7 @@
                                         <div class="col-sm-9">
                                             <textarea dir="{{ $localeCode == 'ar' ? 'rtl' : 'ltr' }}" name="{{ $localeCode }}[slogan]"
                                                 class="form-control @error($localeCode . '.slogan') is-invalid @enderror" id="{{ $localeCode }}[slogan]"
-                                                cols="30" rows="2">{!! $slogan !!}</textarea>
+                                                cols="30" rows="2">{{ $slogan }}</textarea>
 
                                             @error($localeCode . '.slogan')
                                                 <div class="text-danger">
@@ -173,7 +163,7 @@
                                         <div class="col-sm-9">
                                             <textarea dir="{{ $localeCode == 'ar' ? 'rtl' : 'ltr' }}" name="{{ $localeCode }}[summary]"
                                                 class="form-control @error($localeCode . '.summary') is-invalid @enderror" id="{{ $localeCode }}[summary]"
-                                                cols="30" rows="4">{!! $summary !!}</textarea>
+                                                cols="30" rows="4">{{ $summary }}</textarea>
 
                                             @error($localeCode . '.summary')
                                                 <div class="text-danger">
@@ -223,12 +213,9 @@
                                                 class="form-control @error($localeCode . '.address') is-invalid @enderror"
                                                 placeholder="Page Section One Paragraph">
                                             <div style="height:auto" id="full_editor_1_{{ $localeCode }}"
+                                                data-address-field="full_editor_1_value_{{ $localeCode }}"
                                                 dir="{{ $localeCode == 'ar' ? 'rtl' : 'ltr' }}"
-                                                class="form-control @error($localeCode . '.address') is-invalid @enderror">
-                                                @php
-                                                    echo $address;
-                                                @endphp
-                                            </div>
+                                                class="form-control @error($localeCode . '.address') is-invalid @enderror"></div>
 
                                             @error($localeCode . '.address')
                                                 <div class="text-danger">

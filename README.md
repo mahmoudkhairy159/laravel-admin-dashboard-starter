@@ -1,6 +1,6 @@
 # Laravel Admin Dashboard Starter
 
-![Laravel 10](https://img.shields.io/badge/Laravel-10-FF2D20?logo=laravel&logoColor=white)
+![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
 ![PHP 8.2](https://img.shields.io/badge/PHP-8.2-5865A8?logo=php&logoColor=white)
 ![Blade](https://img.shields.io/badge/Views-Blade-166534)
 
@@ -8,7 +8,7 @@ Manage administrator accounts and multilingual site settings from a Laravel Blad
 
 ## Run locally
 
-Use PHP 8.2 or 8.3 with PDO MySQL and ZIP, Composer 2 and an empty MySQL database. The dashboard ships with [compiled assets](public/assets/admin).
+Use PHP 8.2–8.4 with PDO MySQL and ZIP, Composer 2, Node.js 24 with npm and an empty MySQL database. Vite builds the settings editor alongside the [existing theme assets](public/assets/admin).
 
 ```sh
 git clone https://github.com/mahmoudkhairy159/laravel-admin-dashboard-starter.git
@@ -23,6 +23,8 @@ Set `APP_URL=http://127.0.0.1:8000` and the `DB_*` values in `.env`. Review the 
 
 ```sh
 composer install
+npm ci
+npm run build
 php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
